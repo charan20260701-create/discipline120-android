@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>120-Day Discipline & Java Backend Mastery Tracker</title>
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#222b3c;--muted:#8a93a5;--line:#edf0f4;--purple:#5856cf;--green:#38a887;--amber:#e3a34a;--shadow:0 7px 24px rgba(35,44,72,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,Segoe UI,Arial,sans-serif}
+.app-shell{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:100vh}.sidebar{background:#fff;border-right:1px solid #eaedf2;padding:22px 14px;display:flex;flex-direction:column;gap:5px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:3px 8px 27px}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#6868df,#a18be8);color:white;display:grid;place-items:center;font-size:20px}.brand b{display:block;font-size:13px}.brand small{display:block;font-size:8px;letter-spacing:1px;color:#a0a7b5;margin-top:3px}
+.side-label{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#aab0bd;padding:17px 10px 7px}.side-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:#727c8f;padding:10px 11px;border-radius:9px;font-size:12px;font-weight:600}.side-link:hover,.side-link.active{background:#f0f0ff;color:#5555c8}.side-link.active{font-weight:750}.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 4px 2px;display:flex;align-items:center;gap:9px}.avatar{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#eeefff;color:#5958c9;font-size:10px;font-weight:800}.sidebar-bottom b{display:block;font-size:10px}.sidebar-bottom small{color:#9aa2b1;font-size:9px}
+.workspace{min-width:0;padding:24px 27px 35px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:15px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.3px;color:#9aa2b3}.topbar h1{font-size:24px;letter-spacing:-.7px;margin:4px 0 3px}.topbar p{color:#929aaa;margin:0;font-size:12px}.top-actions{font-size:10px;color:#7c879a;background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:30px;white-space:nowrap}.live-dot{display:inline-block;width:7px;height:7px;background:#38b78b;border-radius:50%;margin-right:6px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}.metric{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;min-height:91px;display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;box-shadow:var(--shadow)}.metric-icon{grid-row:span 2;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px}.purple{background:#f0efff;color:#6864d6}.green{background:#eaf8f3;color:#36a883}.blue{background:#edf5ff;color:#5595d8}.orange{background:#fff5e9;color:#d99a45}.metric span{font-size:10px;color:#929aaa}.metric strong{font-size:22px;line-height:1.1}.metric strong small{font-size:12px;color:#9ba3b1;font-weight:600}.metric-foot{grid-column:2;color:#a2a9b6;font-size:9px;margin-top:-3px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(390px,1.04fr) minmax(410px,.96fr);gap:15px;align-items:stretch}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}.panel-heading h2{font-size:16px;letter-spacing:-.3px;margin:3px 0}.panel-heading p{font-size:10px;color:#9aa2b1;margin:0}.heading-icon{width:30px;height:30px;border-radius:9px;background:#f3f3ff;color:#6b68d5;display:grid;place-items:center}.selected-date-line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:9px;background:#fafaff;padding:8px 10px;margin-bottom:9px;font-size:10px;font-weight:700;color:#5556bc}.habit-list{display:grid;gap:6px}.task{display:grid;grid-template-columns:minmax(0,1fr) 126px;gap:8px;align-items:center;border:1px solid #e9f0ec;border-radius:10px;padding:8px 10px;background:#fbfefc;margin:0}.task small{display:block;color:#a0a9b4;font-size:9px;margin-top:2px}.status{font-size:10px;padding:6px;border-radius:7px;background:#fff}.status.Completed{color:#299c77}.status.In-Progress{color:#c28a37}.status.Still-Pending{color:#8b95a4}.habit-actions{margin:9px 0 3px}.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.primary{background:#4f52c9;color:#fff;border:1px solid #4f52c9;border-radius:8px;padding:8px 12px;font-size:10px;font-weight:700;cursor:pointer}.primary:hover{background:#4245b5}.quiet{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 10px;font-size:10px;color:#7c8797;cursor:pointer}.danger{color:#c56a72}.workout-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px}.field{display:flex;flex-direction:column;gap:4px;margin:6px 0}.field label{font-size:8px;font-weight:800;letter-spacing:.65px;color:#9aa3b1}.field input,.field select,.field textarea{width:100%;border:1px solid #e8ecf2;background:#fcfcfe;border-radius:8px;padding:8px 9px;font:11px inherit;color:#39445a;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#aaa9ed;box-shadow:0 0 0 2px #eeeeff}.field textarea{min-height:59px;resize:vertical}.habit-note{font-size:9px;color:#9b8b72;background:#fffaf1;border:1px solid #f5ebd9;padding:8px 10px;border-radius:8px;margin-top:8px}.negative-habits{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.negative-heading{display:flex;justify-content:space-between;align-items:center}.negative-heading h3{margin:2px 0 8px;font-size:12px}.negative-mark{color:#aa7aab;font-size:19px}.negative-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #f0eaf4;background:#fdfbff;border-radius:9px}.negative-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#f3eefa;color:#9c79b0}.negative-row b{display:block;font-size:10px}.negative-row small{display:block;color:#a2a9b4;font-size:9px}.mini-tag{margin-left:auto;color:#9b80aa;font-size:9px;background:#f5eff9;padding:4px 7px;border-radius:20px}
+.right-stack{display:grid;grid-template-rows:auto 1fr;gap:15px}.calendar-panel{padding-bottom:12px}.calendar-toolbar{margin:5px 0 10px}.round-btn{width:25px;height:25px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:17px;line-height:1;color:#778196;cursor:pointer}.month-title{font-size:12px;font-weight:750;text-align:center;flex:1;color:#3c465b}.today-btn{border:0;background:#f0f0ff;color:#5b5bc7;border-radius:7px;padding:6px 9px;font-size:9px;font-weight:700;cursor:pointer}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;}.dow{text-align:center;color:#a0a8b5;font-size:8px;font-weight:800;padding:6px 0;text-transform:uppercase}.day{min-width:0;border:1px solid transparent;background:#fff;border-radius:8px;min-height:39px;padding:5px 2px;text-align:center;cursor:pointer;color:#596477;font-size:10px;position:relative}.day:hover{background:#f5f5ff}.day.selected{background:#5b5bcf;color:#fff;box-shadow:0 4px 10px #5b5bcf33}.day.muted{opacity:.25}.day .num{font-weight:700}.day .tiny{display:block;color:#a3abba;font-size:7px;margin-top:2px;white-space:nowrap}.day.selected .tiny{color:#e2e2ff}.dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:3px;vertical-align:middle}.done{background:#39ad86}.progress{background:#e5a84e}.pending{background:#c4cad3}.legend{display:flex;gap:12px;flex-wrap:wrap;color:#9ba3b0;font-size:8px;margin-top:8px}.progress-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fafaff;border:1px solid #f0f0fa;border-radius:9px;padding:9px;margin:9px 0}.progress-stats div{text-align:center;border-right:1px solid #ececf5}.progress-stats div:last-child{border:0}.progress-stats b{display:block;font-size:17px;color:#424a83}.progress-stats small{font-size:8px;color:#9aa2b1}.chart-filters{display:flex;justify-content:space-between;color:#858fa2;font-size:9px;margin:8px 0}.chart-period{background:#f0f0ff;color:#6665c9;border-radius:15px;padding:3px 8px}.habit-chart{display:flex;height:120px}.chart-y{display:flex;flex-direction:column;justify-content:space-between;color:#b1b7c2;font-size:7px;padding:1px 7px 17px 0}.chart-area{position:relative;flex:1}.chart-gridlines{position:absolute;inset:0 0 16px;display:flex;flex-direction:column;justify-content:space-between}.chart-gridlines i{border-top:1px dashed #edf0f5}.chart-area svg{position:absolute;inset:0 0 16px;width:100%;height:calc(100% - 16px);overflow:visible}.chart-x{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;color:#aab1bd;font-size:8px}
+.daily-panel{margin-top:15px}.daily-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.daily-card{background:#fcfcff;border:1px solid #edf0f5;border-radius:11px;padding:12px;min-width:0}.module-title{display:flex;align-items:center;gap:9px;margin-bottom:10px}.module-title b{display:block;font-size:11px}.module-title small{display:block;color:#9ba3b1;font-size:9px}.module-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center}.module-icon.java{background:#fff2e8;color:#cf7d43}.module-icon.story{background:#eef8f2;color:#3caa80}.module-icon.money{background:#eff0ff;color:#6666cf}#techPlan,#youtubePlan,#stockPlan{background:#f5f6ff;border:1px solid #ebecfb;border-radius:9px;padding:10px;margin:8px 0;font-size:10px;color:#46516c}#techPlan p,#youtubePlan p{margin:6px 0;color:#7f899d;font-size:9px}.note{background:#fff9ed;border:1px solid #f5ead2;border-radius:8px;padding:8px;color:#91723d;font-size:9px}.daily-savebar{display:flex;align-items:end;gap:12px;justify-content:flex-end;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.daily-savebar .field{width:170px;margin:0}.save-button{height:34px;padding:0 17px}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:9px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#fafbfe;color:#9aa3b1;font-size:8px}tr:last-child td{border:0}#expenseSummary{font-size:9px;margin-top:8px}.reviewitem{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;margin:4px 0;border:1px solid #edf0f5;border-radius:8px;background:#fcfcff;font-size:9px}.reviewitem input{width:auto;margin-top:2px;accent-color:#5856cf}.audit-panel,.extra-panel{margin-top:15px}.audit-panel #monthlyAudit{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.audit-panel .field{margin:0}.audit-panel textarea{grid-column:1/-1}#otherList .task{margin:6px 0}footer{text-align:center;color:#a9afbb;font-size:9px;padding:20px 0 5px}
+@media(max-width:1100px){.app-shell{grid-template-columns:185px minmax(0,1fr)}.workspace{padding:18px}.dashboard-grid{grid-template-columns:1fr 1fr}.daily-columns{grid-template-columns:1fr 1fr}.daily-card:last-child{grid-column:1/-1}}
+@media(max-width:800px){.app-shell{display:block}.sidebar{position:relative;height:auto;padding:10px 12px;display:flex;flex-direction:row;overflow:auto;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 10px 0 0;min-width:max-content}.brand small,.side-label,.sidebar-bottom{display:none}.side-link{min-width:max-content;padding:9px}.workspace{padding:15px}.dashboard-grid,.bottom-grid{grid-template-columns:1fr}.right-stack{grid-template-rows:auto auto}.metrics{grid-template-columns:repeat(2,1fr)}.daily-columns{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.topbar{display:block}.top-actions{display:inline-block;margin-top:10px}.topbar h1{font-size:20px}.workspace{padding:11px}.metrics{gap:7px}.metric{padding:10px;min-height:82px}.metric strong{font-size:19px}.daily-columns{grid-template-columns:1fr}.daily-card:last-child{grid-column:auto}.panel{padding:13px}.workout-grid{gap:0 8px}.day{min-height:34px}.audit-panel #monthlyAudit{grid-template-columns:1fr}.daily-savebar{justify-content:space-between}.daily-savebar .field{width:125px}}
+</style>
+</head>
+<body>
+<header><h1>120-Day Discipline & Java Backend Mastery</h1><p>Your daily command centre · December 2, 2026 – March 31, 2027 · Backend engineering, interview readiness, health and family goals</p></header>
+<main class="app-shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">✦</div><div><b>120-Day Mastery</b><small>PERSONAL COMMAND CENTRE</small></div></div>
+ <div class="side-label">WORKSPACE</div>
+ <a class="side-link active" href="#overview">▦ <span>Dashboard</span></a>
+ <a class="side-link" href="#calendar-panel">▣ <span>Calendar</span></a>
+ <a class="side-link" href="#daily">☑ <span>Daily plan</span></a>
+ <div class="side-label">TRACKERS</div>
+ <a class="side-link" href="#health">♡ <span>Health habits</span></a>
+ <a class="side-link" href="#backend">⌘ <span>Java backend</span></a>
+ <a class="side-link" href="#stories">▶ <span>Little Wonder Tales</span></a>
+ <a class="side-link" href="#money">↗ <span>Money learning</span></a>
+ <a class="side-link" href="#family">⌂ <span>Family expenses</span></a>
+ <div class="side-label">INSIGHTS</div>
+ <a class="side-link" href="#reviews">◷ <span>History & reviews</span></a>
+ <a class="side-link" href="#monthly-audit">✧ <span>Monthly audits</span></a>
+ <div class="sidebar-bottom"><div class="avatar">120</div><div><b>My 120-day challenge</b><small>Dec 02 – Mar 31</small></div></div>
+</aside>
+<div class="workspace">
+ <header class="topbar"><div><div class="eyebrow">YOUR PERSONAL GROWTH SPACE</div><h1>120-Day Discipline & Java Backend Mastery</h1><p>Build consistency. Strengthen your backend skills. Make steady progress every day.</p></div><div class="top-actions"><span class="live-dot"></span><span>Progress saved on this device</span></div></header>
+ <section class="metrics" id="overview">
+  <div class="metric"><div class="metric-icon purple">▦</div><div><span>Days completed</span><strong id="daysDone">0 <small>/ 120</small></strong></div><div class="metric-foot">Your challenge journey</div></div>
+  <div class="metric"><div class="metric-icon green">♡</div><div><span>Habit consistency</span><strong id="habitRate">0%</strong></div><div class="metric-foot">Mandatory habits completed</div></div>
+  <div class="metric"><div class="metric-icon blue">⌘</div><div><span>Backend study time</span><strong id="studyHours">0h</strong></div><div class="metric-foot">Hours invested in mastery</div></div>
+  <div class="metric"><div class="metric-icon orange">₹</div><div><span>Family expenses</span><strong id="expenseTotal">₹0</strong></div><div class="metric-foot">Current month spending</div></div>
+ </section>
+ <section class="dashboard-grid">
+  <div class="panel habits-panel" id="health">
+   <div class="panel-heading"><div><span class="eyebrow">DAILY CHECK-IN</span><h2>Positive habits</h2><p>Small actions, repeated every day.</p></div><span class="heading-icon">✦</span></div>
+   <div class="selected-date-line"><span id="selectedTitle">Daily execution</span><span id="selectedSummary"></span></div>
+   <div id="mandatoryList" class="habit-list"></div>
+   <div class="toolbar habit-actions"><button class="primary" id="addMandatory">＋ Add new habit</button><button class="quiet danger" id="removeMandatory">－ Remove</button></div>
+   <div class="workout-grid">
+    <div class="field"><label>SHOULDER PRESS · SETS × REPS</label><input id="shoulderLog" placeholder="3 × 10 · 5 kg"></div>
+    <div class="field"><label>SQUATS · SETS × REPS</label><input id="squatLog" placeholder="3 × 15"></div>
+    <div class="field"><label>PULL-UPS · SETS × REPS</label><input id="pullLog" placeholder="3 × 4 / assisted"></div>
+    <div class="field"><label>2 KM WALK · TIME</label><input id="walkLog" placeholder="22 minutes"></div>
+    <div class="field"><label>WATER INTAKE · LITRES</label><input id="waterLog" type="number" min="0" max="10" step=".1" placeholder="2.5"></div>
+    <div class="field"><label>SLEEP · HOURS</label><input id="sleepLog" type="number" min="0" max="24" step=".25" placeholder="6.5"></div>
+   </div>
+   <div class="habit-note">No movies today is tracked as a daily streak. Exercise at a safe level and prioritise good form and adequate rest.</div>
+   <div class="negative-habits"><div class="negative-heading"><div><span class="eyebrow">BOUNDARIES</span><h3>Negative habit to avoid</h3></div><span class="negative-mark">−</span></div>
+    <div class="negative-row"><span class="negative-icon">▧</span><div><b>No movies</b><small>Keep your focus streak alive</small></div><span class="mini-tag">Daily</span></div>
+   </div>
+  </div>
+  <div class="right-stack">
+   <div class="panel calendar-panel" id="calendar-panel">
+    <div class="panel-heading"><div><span class="eyebrow">YOUR SCHEDULE</span><h2>Challenge calendar</h2><p>Select a day to see its tasks.</p></div><span class="heading-icon">▦</span></div>
+    <div class="toolbar calendar-toolbar"><button id="prevMonth" class="round-btn">‹</button><div class="month-title" id="monthTitle"></div><button id="nextMonth" class="round-btn">›</button><button class="today-btn" id="todayBtn">Today</button></div>
+    <div class="calendar" id="calendar"></div>
+    <div class="legend"><span><i class="dot done"></i>Completed</span><span><i class="dot progress"></i>In progress</span><span><i class="dot pending"></i>Pending</span></div>
+   </div>
+   <div class="panel progress-panel">
+    <div class="panel-heading"><div><span class="eyebrow">CONSISTENCY INSIGHTS</span><h2>Habit progress over time</h2></div><span class="heading-icon">⌁</span></div>
+    <div class="progress-stats"><div><b id="streakDays">0</b><small>Current streak</small></div><div><b id="bestStreak">0</b><small>Best streak</small></div><div><b id="totalHabitDone">0</b><small>Habits completed</small></div></div>
+    <div class="chart-filters"><span>Habit completion</span><span class="chart-period">120 days</span></div>
+    <div id="habitChart" class="habit-chart"><div class="chart-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-area"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 500 145" preserveAspectRatio="none" aria-label="Habit progress chart"><path id="chartFill" d="M0 140 L500 140 L500 145 L0 145Z" fill="rgba(94,105,224,.10)"></path><path id="chartLine" d="M0 140 L500 140" fill="none" stroke="#7775df" stroke-width="3" stroke-linecap="round"></path></svg><div class="chart-x"><span>DEC</span><span>JAN</span><span>FEB</span><span>MAR</span></div></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="panel daily-panel" id="daily">
+  <div class="panel-heading"><div><span class="eyebrow">TODAY'S EXECUTION PLAN</span><h2>Daily focus & activities</h2><p>Follow the plan, update the status and save your progress.</p></div><div class="status-legend"><span class="pill">Completed</span><span class="pill">In Progress</span><span class="pill">Still Pending</span></div></div>
+  <div class="daily-columns">
+   <div class="daily-card" id="backend"><div class="module-title"><span class="module-icon java">☕</span><div><b>Java Backend Mastery</b><small>60–90 min · Learn, code & revise</small></div></div><div id="techPlan"></div><div class="field"><label>STUDY TIME (MINUTES)</label><input id="studyMinutes" type="number" min="0" max="600" placeholder="75"></div><div class="field"><label>CODING / REVISION EVIDENCE</label><textarea id="techNotes" placeholder="What did you build, solve or explain today?"></textarea></div></div>
+   <div class="daily-card" id="stories"><div class="module-title"><span class="module-icon story">▶</span><div><b>Little Wonder Tales</b><small>Telugu story production · 14-day cycle</small></div></div><div id="youtubePlan"></div><div class="field"><label>PRODUCTION NOTES / ASSET LINK</label><textarea id="youtubeNotes" placeholder="Script, voiceover, scenes, edit or publishing notes"></textarea></div><div class="field"><label>ENGLISH VERSION READINESS</label><select id="englishToggle"><option value="Not assessed">Not assessed</option><option value="Keep Telugu only">Keep Telugu only for now</option><option value="Ready to test English">Ready to test English</option><option value="English version in progress">English version in progress</option><option value="English version published">English version published</option></select></div></div>
+   <div class="daily-card" id="money"><div class="module-title"><span class="module-icon money">↗</span><div><b>Stock Market Learning</b><small>20 min · Learn before investing</small></div></div><div id="stockPlan"></div><div class="field"><label>LEARNING / WATCHLIST / ACTION NOTES</label><textarea id="stockNotes" placeholder="Concept learned, watchlist observation or decision"></textarea></div><div class="note">Only consider a small affordable investment after checking emergency savings, debts, upcoming obligations and risk tolerance. I’m not a financial advisor.</div></div>
+  </div>
+  <div class="daily-savebar"><div class="field"><label>OVERALL DAY STATUS</label><select id="dayStatus"><option>Still Pending</option><option>In Progress</option><option>Completed</option></select></div><button class="primary save-button" id="saveDay">Save daily progress</button><span class="muted" id="saveMsg"></span></div>
+ </section>
+ <section class="bottom-grid">
+  <div class="panel" id="reviews"><div class="panel-heading"><div><span class="eyebrow">REFLECT & RESET</span><h2>Weekly Sunday review</h2><p id="weekLabel">Select a date to see its week.</p></div><span class="heading-icon">◷</span></div><div id="weeklyReview"></div></div>
+ </section>
+ <section class="panel audit-panel" id="monthly-audit"><div class="panel-heading"><div><span class="eyebrow">END-OF-MONTH CHECKPOINT</span><h2>Monthly milestone audit</h2><p>Review your progress and set next month's priorities.</p></div><span class="heading-icon">✧</span></div><div class="toolbar"><select id="auditMonth"><option value="2026-11">December 2026</option><option value="2027-0">January 2027</option><option value="2027-1">February 2027</option><option value="2027-2">March 2027</option></select><button class="primary small" id="saveAudit">Save monthly audit</button></div><div id="monthlyAudit"></div></section>
+ <section class="panel extra-panel" id="extras"><div class="panel-heading"><div><span class="eyebrow">FLEXIBLE TASKS</span><h2>Other daily activities</h2><p>Add personal tasks without changing your core roadmap.</p></div><button class="primary" id="addOther">＋ Add activity</button></div><div id="otherList"></div></section>
+ <footer>120-Day Discipline Challenge · Your progress is stored in this browser on this device.</footer>
+</div>
+</main>
+
+
+<script>
+/* Android-only encrypted localStorage adapter. The native bridge encrypts
+   the complete tracker state before it is written to app-private storage. */
+(function () {
+  if (!window.AndroidSecureStore) return;
+  const bridge = window.AndroidSecureStore;
+  const api = {
+    getItem: key => bridge.getItem(String(key)),
+    setItem: (key, value) => bridge.setItem(String(key), String(value)),
+    removeItem: key => bridge.removeItem(String(key)),
+    clear: () => bridge.clear(),
+    key: index => bridge.key(Number(index)),
+  };
+  Object.defineProperty(api, 'length', { get: () => bridge.length() });
+  Object.defineProperty(window, 'localStorage', { value: api, configurable: false });
+})();
+</script>
+
+<script>
+const START='2026-12-02', END='2027-03-31';
+const monthNames=['December 2026','January 2027','February 2027','March 2027'];
+const monthStarts=[new Date(2026,11,1),new Date(2027,0,1),new Date(2027,1,1),new Date(2027,2,1)];
+const mandatoryDefaults=['Shoulder Presses','Squats','Pull-ups','2 km Walking','Drink 2–3 Liters of Water','Strict Rule: No Movies','Sleep 6–7 Hours'];
+const techByMonth=[
+[
+'Java 17/21 overview; records — create immutable DTO records',
+'Sealed classes and pattern matching — model a payment domain',
+'Collections internals: ArrayList vs LinkedList; implement usage benchmarks',
+'HashMap internals, collisions, equals/hashCode contract',
+'Set, Queue, Deque, PriorityQueue — solve 2 collection problems',
+'Streams API: map/filter/flatMap/collect; refactor a data pipeline',
+'Collectors, groupingBy, partitioningBy; write 5 stream drills',
+'Optional, immutability and functional interfaces; avoid anti-patterns',
+'Exceptions: checked/unchecked, custom exceptions, error taxonomy',
+'GoF patterns: Strategy, Factory, Builder — implement in Java',
+'Enterprise patterns: Repository, Service Layer, DTO, Dependency Injection',
+'Threads, Runnable/Callable, thread lifecycle; create safe worker tasks',
+'Executors, thread pools, shutdown and rejection policies',
+'CompletableFuture: thenApply, thenCompose, allOf, exception handling',
+'Synchronization, intrinsic locks, volatile, atomic classes',
+'Lock API, ReadWriteLock, deadlock prevention and thread safety',
+'JVM memory areas, stack vs heap, class loading and JIT overview',
+'Garbage collection basics, G1, allocation pressure and GC logs',
+'Memory leaks, heap dumps, profiling approach and root-cause drill',
+'Revision: collections + streams + exception handling; timed Q&A',
+'DSA: arrays and two pointers; solve 2 problems and explain complexity',
+'DSA: hashing and frequency maps; solve 2 problems',
+'DSA: sliding window; solve 2 problems',
+'DSA: stack/queue and monotonic stack; solve 2 problems',
+'LLD: SOLID principles; refactor a tightly coupled example',
+'LLD: Parking Lot — requirements, entities, interfaces and extensibility',
+'LLD: Strategy/Factory/Observer patterns in a small Java exercise',
+'Java interview drill: 15 questions; speak answers without notes',
+'Concurrency interview drill: race conditions, visibility, locks, futures',
+'Build/review Java core kata repository; write README and revise weak areas'
+],
+[
+'Spring Boot 3 architecture: starters, auto-configuration and conditions',
+'Spring bean lifecycle, scopes, configuration properties and profiles',
+'Dependency injection, component scanning and conditional beans',
+'Production REST API: DTOs, validation, pagination and response contracts',
+'Global error handling with @ControllerAdvice; consistent error payloads',
+'REST versioning, idempotency, status codes and API documentation',
+'Spring Security filter chain; authentication vs authorization',
+'JWT flow: issue, validate, expiry, refresh and secure storage principles',
+'OAuth2 roles and authorization-code flow; draw sequence diagram',
+'JPA entity states, persistence context, dirty checking and flush',
+'FetchType, lazy loading and N+1 detection; solve with fetch join/entity graph',
+'Spring Data JPA queries, projections, pagination and specifications',
+'@Transactional propagation: REQUIRED, REQUIRES_NEW and rollback rules',
+'Isolation levels, lost updates, dirty/non-repeatable reads and locking',
+'SQL indexing: B-tree basics, selectivity and composite index order',
+'EXPLAIN / query plan reading; optimize a slow sample query',
+'Normalization vs denormalization; model order/customer schema',
+'Microservices boundaries, bounded contexts and decomposition trade-offs',
+'API Gateway, routing, auth propagation and rate limiting',
+'Service discovery, configuration management and health checks',
+'Resilience4j: timeout, retry, circuit breaker and bulkhead',
+'Saga pattern: choreography vs orchestration; model order workflow',
+'Distributed transactions, outbox pattern and idempotent consumers',
+'DSA: linked lists, binary search and recursion; solve 2 problems',
+'DSA: trees, traversals, BST and tree height; solve 2 problems',
+'LLD: Rate Limiter — token bucket design and concurrency concerns',
+'Spring Boot testing: unit, slice, integration and Testcontainers concepts',
+'Secure API review: validation, authorization, secrets and OWASP basics',
+'Project sprint: build secured order/customer REST service with JPA',
+'Project review: tests, transaction boundaries, API contracts and Q&A'
+],
+[
+'Kafka architecture: brokers, topics, partitions, offsets and replication',
+'Kafka producer: keys, serializers, acknowledgements and retries',
+'Kafka consumer: poll loop, commits, rebalancing and error handling',
+'Consumer groups and partition assignment; reason about ordering',
+'Spring Kafka integration: producer/consumer and JSON event contracts',
+'Kafka reliability: at-least-once, idempotency and duplicate handling',
+'Kafka lag: diagnose consumer lag, throughput and backpressure',
+'Redis fundamentals: data types, TTL and cache invalidation',
+'Cache-Aside pattern; implement cache read-through logic in service',
+'Redis eviction policies, memory limits and hot-key mitigation',
+'Distributed locks: use cases, lease expiry and failure caveats',
+'Docker fundamentals: images, layers, containers, volumes and networks',
+'Write multi-stage Dockerfile for Spring Boot application',
+'Docker Compose: run API, database, Redis and Kafka locally',
+'Kubernetes objects: Pods, Deployments, ReplicaSets and Services',
+'Kubernetes ConfigMaps, Secrets, probes, requests and limits',
+'Kubernetes rollout, scaling, logs and troubleshooting basics',
+'AWS fundamentals: regions, AZs, shared responsibility and IAM',
+'EC2, security groups, key pairs and deployment concepts',
+'S3 buckets, policies, versioning and lifecycle basics',
+'RDS fundamentals, backups, subnet groups and connection security',
+'IAM roles vs users, least privilege and policy evaluation',
+'Git workflows: feature branches, rebase, merge conflicts and PR review',
+'CI/CD with GitHub Actions: build and test workflow',
+'CI/CD: Docker build, image tagging and registry push',
+'Observability: Actuator, health/readiness/liveness and metrics',
+'Structured logging, correlation IDs and log levels',
+'Prometheus/Grafana concepts; dashboards, alerts and CloudWatch basics',
+'DSA: graphs, BFS/DFS and shortest-path intuition; solve 2 problems',
+'Project sprint: dockerized event-driven services; document runbook'
+],
+[
+'HLD foundations: requirements, constraints, capacity estimates and APIs',
+'Scalability: vertical/horizontal scaling, stateless services and caching',
+'Load balancing, reverse proxies, health checks and service discovery',
+'CAP theorem, consistency models and distributed systems trade-offs',
+'Database scaling: replication, partitioning and sharding strategies',
+'Design URL shortener: APIs, key generation, storage and redirects',
+'URL shortener deep dive: cache, analytics, abuse controls and scaling',
+'Design notification system: fanout, queues, retries and preferences',
+'Notification system deep dive: delivery guarantees and observability',
+'Design payment system: idempotency, ledger, reconciliation and security',
+'Payment workflow: Saga, outbox, retries and failure recovery',
+'LLD: Splitwise — entities, expense split strategies and settlement',
+'LLD: Splitwise — extensibility, concurrency and test cases',
+'DSA: dynamic programming fundamentals; solve 2 problems',
+'DSA: graph/topological sort and interval problems; solve 2 problems',
+'Java/Spring mock interview: 30-minute core Q&A and gap analysis',
+'Microservices mock: gateway, resilience, Saga, outbox and consistency',
+'Kafka mock: ordering, delivery semantics, lag and rebalancing',
+'Database mock: indexes, isolation, N+1, query plan and transactions',
+'Production scenario: diagnose slow SQL from symptoms to fix',
+'Production scenario: memory leak / high GC pause investigation',
+'Production scenario: Kafka lag / duplicate event investigation',
+'Cloud/DevOps mock: Docker, Kubernetes, AWS and CI/CD explanation',
+'LLD mock: Parking Lot or Rate Limiter in Java under time limit',
+'HLD mock: design URL shortener end-to-end in 45 minutes',
+'HLD mock: design notification or payment system in 45 minutes',
+'Resume project walkthrough: architecture, trade-offs and measurable impact',
+'Behavioral + ownership stories: incident, conflict, delivery and learning',
+'Full mock interview: DSA + Java + Spring + system design',
+'Final revision: weak topics, project demo, offer evaluation checklist'
+]];
+const stockTasks={
+0:['Learn what a share/stock represents; exchange, broker and demat basics','Primary vs secondary markets; IPO concept and order types','Market risk vs company-specific risk; write examples','Mutual funds: pooled investing, NAV and expense ratio','Index funds: passive tracking, benchmark and tracking error','Equity vs debt funds; risk/return differences','Diversification across companies, sectors and asset classes','Compounding and investment horizon; use a simple calculator','Inflation, liquidity and emergency fund basics','Understand volatility and why returns are not guaranteed','Direct stocks vs mutual funds; compare effort and risk','Read a fund factsheet: benchmark, expense ratio, AUM','Understand market capitalization: large/mid/small cap','Learn PE, EPS and revenue at a conceptual level','Risk tolerance and asset allocation basics','Fraud red flags, guaranteed-return claims and investor hygiene','Review 3 index fund factsheets without selecting one','Learn SIP vs lump sum; no purchase required','Understand exit load, taxes at a high level and costs','Build a personal glossary of 20 investing terms','Compare diversified index fund categories conceptually','Study why past performance does not assure future returns','Create a written investing rulebook; no tips or hot stocks','Review emergency fund target and monthly cash flow','Study behavioral biases: FOMO, panic selling, overconfidence','Learn how to read a basic company annual report','Understand diversification limits and concentration risk','Review December notes and identify 3 knowledge gaps','Create a learning-only watchlist template','Month 1 review: explain stocks, funds, index, risk and diversification'],
+1:['Nifty 50: what the index represents and how it is maintained','Sensex: index composition and broad market meaning','Compare Nifty 50 and Sensex; differences and overlap','ETFs: units, exchange trading, liquidity and tracking error','ETF vs index mutual fund: costs and operational differences','SIP mechanics: date, amount, units and rupee-cost averaging','Virtual watchlist: select 5 businesses to observe, not buy','Learn ticker, price, volume, 52-week range and market cap','Observe Nifty/Sensex movement; record without prediction','Read an ETF factsheet: expense ratio, AUM and tracking difference','Learn bid-ask spread and liquidity using examples','Watchlist: note business model and sector for each company','Read earnings summary: revenue, profit and debt basics','Understand index rebalancing and why constituents change','SIP scenarios: fixed monthly amount over different periods','Learn volatility and drawdowns; avoid reacting to daily moves','Virtual portfolio: record hypothetical entry price only','Compare fund costs and tracking error in a spreadsheet','Learn market order vs limit order; paper examples only','Understand settlement cycle and demat/custody basics','Watchlist review: identify what information is missing','Learn taxation concepts at a high level; verify current rules before action','Compare passive and active funds objectively','Write personal risk profile and investment horizon','Virtual portfolio: calculate hypothetical gain/loss, no real funds','Study common investor mistakes and safeguards','Review Nifty 50/Sensex methodology at a high level','Draft an investment policy: goals, time horizon, risk limits','Watchlist review: remove companies you cannot explain','Month 2 review: explain indices, ETFs, SIPs and virtual watchlist']
+};
+const youtubeSteps=['Story research: choose a child-friendly moral and audience takeaway','Write Telugu story outline and scene-by-scene script','Record distinct character voice takes; keep originals organized','Clean audio, balance volume and check Telugu pronunciation','Create/collect original visuals for scene 1–2; maintain character consistency','Edit visuals for first half; check character motion and continuity','Finish edit, sound mix, captions and render quality check','Create thumbnail; write SEO title/description; upload main YouTube story','Select strongest story moment; cut Short 1 with hook','Cut Short 2; add readable captions and clean audio','Cut Short 3 (or more if quality holds); schedule Shorts','Adapt suitable original clip for Instagram Reels','Adapt/post suitable original clip on Facebook; review comments','Review 14-day workflow, time spent and quality; decide if English dub/subtitles are manageable'];
+const startDate=new Date(2026,11,2), endDate=new Date(2027,2,31);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayIndex=d=>Math.round((new Date(d+'T00:00:00')-startDate)/86400000);
+const dateList=[];for(let d=new Date(startDate);d<=endDate;d.setDate(d.getDate()+1))dateList.push(iso(d));
+function monthIndex(d){let x=new Date(d+'T00:00:00');return x.getMonth()===11?0:x.getMonth()===0?1:x.getMonth()===1?2:3}
+function phaseTask(d){let i=dayIndex(d),m=monthIndex(d),n=new Date(d+'T00:00:00').getDate();let topic=techByMonth[m][Math.min((m===0?n-2:n-1),techByMonth[m].length-1)];let dsa=(i%2===0)?'DSA practice (20–30 min): '+(['arrays / hashing','sliding window / two pointers','trees / graphs','binary search / recursion','DP / intervals'][Math.floor(i/2)%5])+' — solve 1–2 problems and state time/space complexity.':'Interview revision (20 min): explain yesterday’s concept aloud; write 5 Q&A flashcards.';
+if(m===0 && n===2) topic='Kickoff: baseline Java/backend skill audit, choose project scope and create 120-day GitHub log';
+return {topic,dsa,minutes:75}}
+function youtubeTask(d){let i=dayIndex(d),step=i%14;return {step:step+1,cycle:Math.floor(i/14)+1,text:youtubeSteps[step]}}
+function stockTask(d){let m=monthIndex(d),n=new Date(d+'T00:00:00').getDate();if(m<2)return stockTasks[m][Math.min(n-1,stockTasks[m].length-1)];let base=['Review emergency fund: target months of essential expenses and current balance','List obligations due in next 12 months; keep that money out of market risk','Check high-interest debt, insurance and near-term family needs','Confirm stable monthly surplus after bills and savings','Review risk tolerance, time horizon and ability to withstand loss','Compare diversified, low-cost options using official factsheets','Review expense ratio, tracking difference, liquidity and risks','Write a one-page investment rationale and exit/hold rules','Re-check emergency fund and obligations before any real-money step','If all checks pass, consider only a small affordable starter amount; otherwise remain virtual','Record decision and reason; do not borrow or use essential funds','Review portfolio concentration and diversification','Learn order execution and costs before any transaction','No-trade day: review whether the plan still fits your goals','Monthly review: contributions, fees, risk and lessons'];return base[(n-1)%base.length]}
+function defaultDay(d){let m=monthIndex(d),n=new Date(d+'T00:00:00').getDate(),y=youtubeTask(d);return {status:'Still Pending',mandatory:{},logs:{},techStatus:'Still Pending',techMinutes:'',techNotes:'',youtubeStatus:'Still Pending',youtubeNotes:'',englishToggle:'Not assessed',stockStatus:'Still Pending',stockNotes:'',other:[],expenses:[]}}
+let state=JSON.parse(localStorage.getItem('backend120_v1')||'{}');state.days=state.days||{};state.mandatory=state.mandatory||mandatoryDefaults.slice();state.audits=state.audits||{};state.reviews=state.reviews||{};
+dateList.forEach(d=>{if(!state.days[d])state.days[d]=defaultDay(d)});
+let selected=iso(new Date());if(!dateList.includes(selected))selected=START;let shownMonth=11;
+function save(){localStorage.setItem('backend120_v1',JSON.stringify(state));updateMetrics();renderCalendar()}
+function day(d=selected){return state.days[d]}
+function statusClass(s){return s==='Completed'?'done':s==='In Progress'?'progress':'pending'}
+function renderCalendar(){
+ let y=shownMonth===11?2026:2027,month=shownMonth;
+ document.getElementById('monthTitle').textContent=monthNames[month===11?0:month+1];
+ let first=new Date(y,month,1),offset=first.getDay(),days=new Date(y,month+1,0).getDate();
+ let el=document.getElementById('calendar');el.replaceChildren();
+ ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>{let h=document.createElement('div');h.className='dow';h.textContent=x;el.appendChild(h)});
+ for(let i=0;i<offset;i++){let blank=document.createElement('div');blank.className='calendar-blank';el.appendChild(blank)}
+ for(let n=1;n<=days;n++){
+  let d=iso(new Date(y,month,n));
+  if(!dateList.includes(d)){let b=document.createElement('div');b.className='day muted';b.innerHTML='<span class="num">'+n+'</span>';el.appendChild(b);continue}
+  let x=state.days[d],b=document.createElement('button');b.type='button';b.className='day'+(d===selected?' selected':'');b.dataset.date=d;
+  let num=document.createElement('span');num.className='num';num.textContent=n;b.appendChild(num);
+  let st=document.createElement('span');st.className='tiny';let dot=document.createElement('i');dot.className='dot '+statusClass(x.status);st.appendChild(dot);st.appendChild(document.createTextNode(x.status==='Still Pending'?'Pending':x.status));b.appendChild(st);
+  let detail=document.createElement('span');detail.className='tiny';detail.textContent=(x.techStatus==='Completed'?'Tech ✓':'Tech ·')+' '+(x.youtubeStatus==='Completed'?'YT ✓':'');b.appendChild(detail);
+  b.addEventListener('click',()=>{selected=d;renderDay();renderCalendar();renderReview()});el.appendChild(b);
+ }
+}
+function renderDay(){let x=day(),d=new Date(selected+'T00:00:00'),idx=dayIndex(selected),tech=phaseTask(selected),yt=youtubeTask(selected);document.getElementById('selectedTitle').textContent=`Day ${idx+1} of 120 · ${d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;document.getElementById('selectedSummary').innerHTML=`<span class="pill">Overall: ${x.status}</span><span class="pill">Tech: ${x.techStatus}</span><span class="pill">YouTube: ${x.youtubeStatus}</span><span class="pill">Stock: ${x.stockStatus}</span>`;
+document.getElementById('mandatoryList').innerHTML=state.mandatory.map((t,i)=>`<div class="task"><div>${t}<small>${i===5?'Mark only if you avoided movies today':i===6?'Log sleep duration below':i===4?'Log total litres below':i===3?'Log 2 km time below':'Record sets/reps in the fields below'}</small></div><select class="status" data-mand="${i}"><option ${x.mandatory[i]==='Still Pending'?'selected':''}>Still Pending</option><option ${x.mandatory[i]==='In Progress'?'selected':''}>In Progress</option><option ${x.mandatory[i]==='Completed'?'selected':''}>Completed</option></select></div>`).join('');
+['shoulderLog','squatLog','pullLog','walkLog','waterLog','sleepLog'].forEach((id,i)=>document.getElementById(id).value=x.logs[['shoulder','squat','pull','walk','water','sleep'][i]]||'');
+document.getElementById('techPlan').innerHTML=`<strong>${tech.topic}</strong><p>${tech.dsa}</p><span class="pill">Target: 60–90 min</span><div class="field"><label>Technical task status</label><select id="techStatus"><option>Still Pending</option><option>In Progress</option><option>Completed</option></select></div>`;document.getElementById('techStatus').value=x.techStatus;document.getElementById('studyMinutes').value=x.techMinutes;document.getElementById('techNotes').value=x.techNotes;
+document.getElementById('youtubePlan').innerHTML=`<strong>14-day cycle ${yt.cycle} · Day ${yt.step}/14</strong><p>${yt.text}</p><div class="field"><label>YouTube task status</label><select id="youtubeStatus"><option>Still Pending</option><option>In Progress</option><option>Completed</option></select></div>`;document.getElementById('youtubeStatus').value=x.youtubeStatus;document.getElementById('youtubeNotes').value=x.youtubeNotes;document.getElementById('englishToggle').value=x.englishToggle||'Not assessed';
+document.getElementById('stockPlan').innerHTML=`<strong>${stockTask(selected)}</strong><div class="field"><label>Stock task status</label><select id="stockStatus"><option>Still Pending</option><option>In Progress</option><option>Completed</option></select></div>`;document.getElementById('stockStatus').value=x.stockStatus;document.getElementById('stockNotes').value=x.stockNotes;
+document.getElementById('dayStatus').value=x.status;document.getElementById('otherList').innerHTML=(x.other||[]).map((t,i)=>`<div class="task"><div>${t.name}<small>${t.note||''}</small></div><select data-other="${i}"><option>Still Pending</option><option>In Progress</option><option>Completed</option></select><button class="small danger" data-delother="${i}">Remove</button></div>`).join('')||'<p class="muted">No extra activities added.</p>';document.querySelectorAll('[data-other]').forEach(s=>s.value=x.other[+s.dataset.other].status);document.querySelectorAll('[data-delother]').forEach(b=>b.onclick=()=>{x.other.splice(+b.dataset.delother,1);save();renderDay()});renderExpenses()}
+function renderExpenses(){let rows=day().expenses||[];document.getElementById('expenseRows').innerHTML=rows.map((e,i)=>`<tr><td>${selected}</td><td>${e.cat}</td><td>₹${Number(e.amount).toLocaleString('en-IN')}</td><td>${e.mode}</td><td>${e.note||''}</td><td><button class="small danger" data-delexp="${i}">×</button></td></tr>`).join('');document.querySelectorAll('[data-delexp]').forEach(b=>b.onclick=()=>{day().expenses.splice(+b.dataset.delexp,1);save();renderExpenses()});let total=rows.reduce((a,b)=>a+Number(b.amount||0),0);document.getElementById('expenseSummary').textContent=`Selected day total: ₹${total.toLocaleString('en-IN')} · Month total: ₹${monthExpenses(selected).toLocaleString('en-IN')}`}
+function monthExpenses(d){let m=d.slice(0,7);return dateList.filter(x=>x.startsWith(m)).reduce((s,x)=>s+(state.days[x].expenses||[]).reduce((a,e)=>a+Number(e.amount||0),0),0)}
+function renderReview(){let d=new Date(selected+'T00:00:00'),sun=new Date(d);sun.setDate(d.getDate()-d.getDay());let sat=new Date(sun);sat.setDate(sun.getDate()+6);let key=iso(sun),r=state.reviews[key]||{};document.getElementById('weekLabel').textContent=`Week of ${key} (Sunday review) · ${iso(sat)}`;let items=['Reviewed Java topics and revised weak areas','Solved and explained DSA problems','Made measurable progress on backend project','Completed YouTube cycle tasks / reviewed content quality','Reviewed stock-learning notes; avoided impulsive decisions','Checked family expenses and weekly total','Protected family time, exercise and sleep','Set next week’s top 3 priorities'];document.getElementById('weeklyReview').innerHTML=items.map((t,i)=>`<label class="reviewitem"><input type="checkbox" data-review="${i}" ${r[i]?'checked':''}>${t}</label>`).join('')+`<div class="field"><label>Weekly reflection</label><textarea id="reviewNotes" placeholder="Wins, blockers, next week's adjustments">${r.notes||''}</textarea></div><button class="small primary" id="saveReview">Save Sunday review</button>`;document.querySelectorAll('[data-review]').forEach(c=>c.onchange=()=>{r[c.dataset.review]=c.checked;state.reviews[key]=r;save()});document.getElementById('saveReview').onclick=()=>{r.notes=document.getElementById('reviewNotes').value;state.reviews[key]=r;save();alert('Weekly review saved')}}
+function renderAudit(){let key=document.getElementById('auditMonth').value;let r=state.audits[key]||{};let items=['Technical milestone achieved and project evidence committed','DSA/interview practice completed consistently','Backend project has working tests and documented architecture','YouTube Telugu workflow completed or bottleneck identified','Stock learning milestone completed; financial safeguards reviewed','Family budget reviewed against actual spending','Health and discipline trends reviewed honestly','Next month priorities and calendar adjusted'];document.getElementById('monthlyAudit').innerHTML=items.map((t,i)=>`<label class="reviewitem"><input type="checkbox" data-audit="${i}" ${r[i]?'checked':''}>${t}</label>`).join('')+`<div class="grid2"><div class="field"><label>Monthly budget (₹)</label><input id="budget" type="number" value="${r.budget||''}" placeholder="Set monthly budget"></div><div class="field"><label>Actual spend (₹)</label><input id="actual" value="${monthExpenses(key==='2026-11'?'2026-12-02':key==='2027-0'?'2027-01-01':key==='2027-1'?'2027-02-01':'2027-03-01')}" disabled></div></div><div class="field"><label>Audit notes</label><textarea id="auditNotes" placeholder="Evidence, gaps, next month's corrections">${r.notes||''}</textarea></div>`;document.querySelectorAll('[data-audit]').forEach(c=>c.onchange=()=>{r[c.dataset.audit]=c.checked;state.audits[key]=r;save()})}
+function updateMetrics(){let completed=dateList.filter(d=>state.days[d].status==='Completed').length;document.getElementById('daysDone').textContent=`${completed} / 120`;let total=0,done=0,mins=0;dateList.forEach(d=>{let x=state.days[d];total+=state.mandatory.length;done+=state.mandatory.filter((_,i)=>x.mandatory[i]==='Completed').length;mins+=Number(x.techMinutes||0)});document.getElementById('habitRate').textContent=(total?Math.round(done/total*100):0)+'%';document.getElementById('studyHours').textContent=(mins/60).toFixed(1)+'h';document.getElementById('expenseTotal').textContent='₹'+monthExpenses(selected).toLocaleString('en-IN');
+let streak=0,best=0,run=0;dateList.forEach(d=>{let ok=state.mandatory.every((_,i)=>state.days[d].mandatory[i]==='Completed');if(ok){run++;best=Math.max(best,run)}else run=0});for(let i=dateList.length-1;i>=0;i--){if(state.mandatory.every((_,j)=>state.days[dateList[i]].mandatory[j]==='Completed'))streak++;else break}
+document.getElementById('streakDays').textContent=streak;document.getElementById('bestStreak').textContent=best;document.getElementById('totalHabitDone').textContent=done;
+let vals=[];for(let i=0;i<dateList.length;i+=4){let chunk=dateList.slice(i,i+4),n=0,t=0;chunk.forEach(dt=>{state.mandatory.forEach((_,j)=>{t++;if(state.days[dt].mandatory[j]==='Completed')n++})});vals.push(t?n/t:0)}
+let pts=vals.map((v,i)=>[i*500/(vals.length-1),135-v*120]);let line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');let fill=line+` L500 145 L0 145Z`;document.getElementById('chartLine').setAttribute('d',line);document.getElementById('chartFill').setAttribute('d',fill)}
+function saveDay(){let x=day();document.querySelectorAll('[data-mand]').forEach(s=>x.mandatory[s.dataset.mand]=s.value);['shoulder','squat','pull','walk','water','sleep'].forEach((k,i)=>x.logs[k]=document.getElementById(['shoulderLog','squatLog','pullLog','walkLog','waterLog','sleepLog'][i]).value);x.techStatus=document.getElementById('techStatus').value;x.techMinutes=document.getElementById('studyMinutes').value;x.techNotes=document.getElementById('techNotes').value;x.youtubeStatus=document.getElementById('youtubeStatus').value;x.youtubeNotes=document.getElementById('youtubeNotes').value;x.englishToggle=document.getElementById('englishToggle').value;x.stockStatus=document.getElementById('stockStatus').value;x.stockNotes=document.getElementById('stockNotes').value;x.status=document.getElementById('dayStatus').value;document.querySelectorAll('[data-other]').forEach(s=>x.other[+s.dataset.other].status=s.value);save();document.getElementById('saveMsg').textContent='Saved locally ✓';setTimeout(()=>document.getElementById('saveMsg').textContent='',2000)}
+document.getElementById('saveDay').onclick=saveDay;
+document.getElementById('addMandatory').onclick=()=>{let t=prompt('Name of new mandatory daily task:');if(t&&t.trim()){state.mandatory.push(t.trim());save();renderDay()}};
+document.getElementById('removeMandatory').onclick=()=>{if(state.mandatory.length<=1)return alert('Keep at least one mandatory task.');let t=prompt('Enter the exact task name to remove:\n'+state.mandatory.join('\n'));if(t){let i=state.mandatory.indexOf(t.trim());if(i<0)return alert('Task name not found.');state.mandatory.splice(i,1);dateList.forEach(d=>{let m=state.days[d].mandatory;let nm={};Object.keys(m).forEach(k=>{let n=Number(k);if(n<i)nm[n]=m[k];if(n>i)nm[n-1]=m[k]});state.days[d].mandatory=nm});save();renderDay()}};
+document.getElementById('addOther').onclick=()=>{let name=prompt('Activity name:');if(!name)return;let note=prompt('Optional note / outcome:')||'';day().other.push({name,note,status:'Still Pending'});save();renderDay()};
+document.getElementById('addExpense').onclick=()=>{let amount=Number(document.getElementById('expAmount').value);if(!(amount>0))return alert('Enter an amount greater than zero.');day().expenses.push({cat:document.getElementById('expCategory').value,amount,mode:document.getElementById('expMode').value,note:document.getElementById('expNotes').value});document.getElementById('expAmount').value='';document.getElementById('expNotes').value='';save();renderExpenses()};
+document.getElementById('saveAudit').onclick=()=>{let k=document.getElementById('auditMonth').value,r=state.audits[k]||{};document.querySelectorAll('[data-audit]').forEach(c=>r[c.dataset.audit]=c.checked);r.budget=document.getElementById('budget').value;r.notes=document.getElementById('auditNotes').value;state.audits[k]=r;save();alert('Monthly audit saved')};
+document.getElementById('auditMonth').onchange=renderAudit;
+document.getElementById('prevMonth').onclick=()=>{shownMonth=shownMonth===11?2:shownMonth-1;renderCalendar()};
+document.getElementById('nextMonth').onclick=()=>{shownMonth=shownMonth===2?11:shownMonth+1;renderCalendar()};
+document.getElementById('todayBtn').onclick=()=>{let now=iso(new Date());if(dateList.includes(now)){selected=now;shownMonth=new Date(now).getMonth();renderDay();renderCalendar();renderReview()}};
+shownMonth=11;document.getElementById('auditMonth').value='2026-11';renderCalendar();renderDay();renderReview();renderAudit();updateMetrics();
+</script>
+</body></html>
